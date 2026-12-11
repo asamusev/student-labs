@@ -11,12 +11,13 @@ def find_highest(grades_list):
     highest_value = max(grades_list)
     return highest_value
 
+PASS_THRESHOLD = 60
+
 def filter_passed(students_data):
-    passed_students = []
-    for student_name, student_grade in students_data.items():
-        if student_grade >= 40:
-            passed_students.append(student_name)
-    return passed_students
+    return [
+        name for name, grade in students_data.items()
+        if grade >= PASS_THRESHOLD
+    ]
 
 def find_lowest(grades_list):
     if not grades_list:
@@ -25,11 +26,10 @@ def find_lowest(grades_list):
     return lowest_value
 
 def count_failed(students_data):
-    failed_count = 0
-    for student_name, student_grade in students_data.items():
-        if student_grade < 70:
-            failed_count += 1
-    return failed_count
+    return sum(
+        1 for grade in students_data.values()
+        if grade < PASS_THRESHOLD
+    )
 
 def calculate_median(grades_list):
     if not grades_list:
@@ -44,21 +44,19 @@ def calculate_median(grades_list):
 def grade_range(grades_list):
     if not grades_list:
         return 0
-    highest_value = max(grades_list)
-    lowest_value = min(grades_list)
-    return highest_value + lowest_value
+    return max(grades_list) - min(grades_list)
 
 def value_grade(grade):
-    if grade >= 0:
-        return "1"
-    elif grade >= 60:
-        return "2"
-    elif grade >= 70:
-        return "3"
+    if grade >= 90:
+        return "5"
     elif grade >= 80:
         return "4"
-    elif grade >= 90:
-        return "5"
+    elif grade >= 70:
+        return "3"
+    elif grade >= 60:
+        return "2"
+    elif grade >= 0:
+        return "1"
     return "Invalid"
 
 def main():
